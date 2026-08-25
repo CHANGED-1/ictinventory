@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/*
+  Design system — "Ledger" direction.
+  Grounded in the physical world this app manages: printed asset-tag
+  stickers, warranty stamps, ruled inventory books. Ink-navy structure,
+  a brass accent recalling a stamped metal tag plate, and status colors
+  borrowed from condition labels rather than generic UI defaults.
+*/
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: #0B1220;
+  --color-ink-900: #10182B;
+  --color-ink-800: #1B2540;
+  --color-ink-700: #2C3654;
+  --color-ink-500: #566083;
+  --color-ink-300: #9AA3C2;
+
+  --color-paper-50: #F7F6F2;
+  --color-paper-100: #EFEDE6;
+  --color-paper-200: #E4E1D6;
+
+  --color-brass-300: #D9B978;
+  --color-brass-500: #B8863B;
+  --color-brass-600: #9C6F2E;
+  --color-brass-700: #7C5824;
+
+  --color-line-200: #DEDCD1;
+  --color-line-300: #C9C6B8;
+
+  --color-status-good: #3F7D5C;
+  --color-status-good-bg: #E7F0EA;
+  --color-status-warn: #B7842E;
+  --color-status-warn-bg: #F6EEDD;
+  --color-status-bad: #B4483A;
+  --color-status-bad-bg: #F5E5E2;
+  --color-status-idle: #6B7280;
+  --color-status-idle-bg: #ECECEA;
+  --color-status-info: #3A6EA5;
+  --color-status-info-bg: #E4ECF4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background: var(--color-paper-50);
+    color: var(--color-ink-900);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-brass-300);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tag-chip {
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+
+  /* Signature element: a physical inventory-label notch, used on the
+     asset tag chip and printable QR labels. A clipped corner evokes a
+     stamped metal tag plate. */
+  .tag-notch {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
